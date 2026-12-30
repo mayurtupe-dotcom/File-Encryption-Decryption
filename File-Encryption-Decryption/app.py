@@ -1,4 +1,4 @@
-import io, os, tempfile
+import io, os, tempfile ,hmac
 from flask import Flask, render_template, request, send_file
 from werkzeug.utils import secure_filename
 from cryptography.exceptions import InvalidTag
