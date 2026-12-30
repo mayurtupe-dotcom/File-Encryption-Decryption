@@ -6,6 +6,7 @@
   <h3>File Encryption Tool</h3>
   <a href="/encrypt" class="btn btn-outline-primary">Encrypt</a>
   <a href="/decrypt" class="btn btn-outline-success">Decrypt</a>
+  <a href="/history" class="btn btn-outline-secondary">History</a>
   <h5 class="mt-4">{{ action|title }} a file</h5>
   {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
   <form method="post" action="/{{ action }}" enctype="multipart/form-data">
