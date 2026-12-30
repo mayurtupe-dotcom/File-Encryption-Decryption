@@ -1,4 +1,4 @@
-from datetime import datetime
+    created_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone(timedelta(hours=5, minutes=30))))
 from flask_sqlalchemy import SQLAlchemy
 
 db = SQLAlchemy()
