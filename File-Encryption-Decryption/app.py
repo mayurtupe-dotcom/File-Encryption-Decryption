@@ -23,7 +23,7 @@ def save_history(action, name, out_name, size, status):
 
 @app.route("/history")
 def history():
-    admin = os.environ.get("ADMIN_PASSWORD")   # secret kept on the server
+    admin = os.environ.get("MY_PASSWORD")   # secret kept on the server
     auth = request.authorization
     if not admin or not auth or not hmac.compare_digest(
             (auth.password or "").encode(), admin.encode()):
