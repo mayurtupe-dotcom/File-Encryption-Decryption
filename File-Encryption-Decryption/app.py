@@ -23,6 +23,12 @@ def save_history(action, name, out_name, size, status):
 
 @app.route("/history")
 def history():
+    admin = os.environ.get("ADMIN_PASSWORD")   # secret kept on the server
+    auth = request.authorization
+    if not admin or not auth or not hmac.compare_digest(
+            (auth.password or "").encode(), admin.encode()):
+        return Response("Login required", 401,
+                        {"WWW-Authenticate": 'Basic realm="History"'})
     rows = FileOperation.query.order_by(FileOperation.id.desc()).all()
     return render_template("history.html", rows=rows)
 
