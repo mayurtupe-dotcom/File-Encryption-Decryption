@@ -1,4 +1,4 @@
-import io, os, tempfile ,hmac
+import io, os, tempfile 
 from flask import Flask, render_template, request, send_file
 from werkzeug.utils import secure_filename
 from cryptography.exceptions import InvalidTag
@@ -23,10 +23,9 @@ def save_history(action, name, out_name, size, status):
 
 @app.route("/history")
 def history():
-    admin = os.environ.get("ADMIN_PASSWORD")   # secret kept on the server
+    admin = os.environ.get("ADMIN_PASSWORD")   # set in Render → Environment
     auth = request.authorization
-    if not admin or not auth or not hmac.compare_digest(
-            (auth.password or "").encode(), admin.encode()):
+    if not admin or not auth or auth.password != admin:
         return Response("Login required", 401,
                         {"WWW-Authenticate": 'Basic realm="History"'})
     rows = FileOperation.query.order_by(FileOperation.id.desc()).all()
